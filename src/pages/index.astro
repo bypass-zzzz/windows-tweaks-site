@@ -1,0 +1,344 @@
+---
+import { Image } from 'astro:assets';
+import '../styles.css';
+import { REPO, LATEST } from '../scripts/release.js';
+import dashboard from '../assets/dashboard.png';
+import metrics from '../assets/metrics.png';
+import review from '../assets/review.png';
+import compare from '../assets/compare.png';
+import search from '../assets/search.png';
+import processes from '../assets/processes.png';
+import startup from '../assets/startup.png';
+import everyday from '../assets/everyday.png';
+import gaming from '../assets/gaming.png';
+import privacy from '../assets/privacy.png';
+
+const title = 'Windows Tweaks: see what’s slowing Windows down';
+const description =
+  'A Windows 10 and 11 desktop app with live resource graphs, guided profiles you can undo, before-and-after comparisons and searchable settings.';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const page = new URL(base, Astro.site).href;
+const social = new URL(`${base}social.png`, Astro.site).href;
+
+const profiles = [
+  {
+    id: 'everyday', name: 'Everyday', art: everyday, text: 'A lighter desktop with fewer prompts.',
+    items: ['Block silently installed apps', 'Hide tips and search highlights', 'Get an alert when an app adds itself to startup'],
+  },
+  {
+    id: 'gaming', name: 'Gaming', art: gaming, text: 'Fewer interruptions and less recording in the background.',
+    items: ['Stop rolling game clips', 'Mute notification sounds', 'Limit background Store apps, if you opt in'],
+  },
+  {
+    id: 'privacy', name: 'Privacy', art: privacy, text: 'Less tracking and fewer cloud suggestions.',
+    items: ['Turn off the advertising ID', 'Stop saving local search history', 'Hide recent files and frequent folders'],
+  },
+];
+
+const software = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Windows Tweaks',
+  description,
+  url: page,
+  image: social,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Windows 10, Windows 11 (x64)',
+  downloadUrl: LATEST,
+});
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0b0f15" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="canonical" href={page} />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Windows Tweaks" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={page} />
+    <meta property="og:image" content={social} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Windows Tweaks dashboard with live graphs and the Everyday, Gaming and Privacy profiles" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={software} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap bar">
+        <a class="brand" href="#top"><i class="bolt" aria-hidden="true"></i>Windows Tweaks</a>
+        <nav aria-label="Main">
+          <a href="#features">Features</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#faq">FAQ</a>
+          <a href={REPO}>GitHub</a>
+        </nav>
+        <a class="button small" href="#download">Download</a>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="hero" id="top">
+        <div class="wrap">
+          <h1><span>See what’s slowing Windows down.</span> <span>Tune what matters.</span></h1>
+          <p class="lead">
+            Windows Tweaks shows what your PC is busy with, lets you review each change before it happens, and helps you
+            check whether it made a difference.
+          </p>
+          <div class="actions">
+            <a class="button" data-download="setup" href={LATEST}>Download for Windows</a>
+            <a class="button ghost" href={REPO}>View on GitHub</a>
+          </div>
+          <p class="fine"><span data-version>Latest release</span> for Windows 10 and 11, 64-bit (x64)</p>
+          <figure class="window">
+            <div class="crop">
+              <Image src={dashboard} alt="Windows Tweaks overview: live CPU, memory, process and latency graphs above the Everyday, Gaming and Privacy profiles, with system details and a network latency chart below." widths={[820, 1240, 1860, 2720]} sizes="(max-width: 700px) 760px, (max-width: 1240px) 94vw, 1160px" loading="eager" fetchpriority="high" />
+            </div>
+            <figcaption>Dashboard preview: the app’s real interface (v3.2.0) showing sample data.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <div id="features">
+        <section class="wrap section">
+          <div class="intro">
+            <h2>Start with what’s happening now</h2>
+            <p>
+              Live graphs show CPU use, memory, running processes and network latency. If the fans spin up while
+              nothing seems open, this is where you’ll see it.
+            </p>
+          </div>
+          <div class="crop strip scroll" tabindex="0" role="region" aria-label="Live graphs preview">
+            <Image src={metrics} alt="Four live tiles. CPU usage, memory, processes and latency, each with a moving graph." widths={[900, 1400, 2192]} sizes="(max-width: 700px) 860px, (max-width: 1240px) 94vw, 1160px" />
+          </div>
+          <p class="fine caption">Sample data.</p>
+        </section>
+
+        <section class="wrap section">
+          <div class="intro">
+            <h2>Pick a profile. Keep the final say.</h2>
+            <p>
+              Each profile is a short list of preferences. Uncheck anything you’d rather leave alone. Profiles don’t touch
+              system security, boot settings or services.
+            </p>
+          </div>
+          <ul class="profiles">
+            {profiles.map((p) => (
+              <li class={`profile ${p.id}`}>
+                <Image src={p.art} alt="" widths={[420, 840]} sizes="(max-width: 820px) 94vw, 380px" />
+                <div>
+                  <h3>{p.name}</h3>
+                  <p>{p.text}</p>
+                  <ul>{p.items.map((item) => <li>{item}</li>)}</ul>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <div class="split undo">
+            <div>
+              <h3>Undo puts your settings back</h3>
+              <p>
+                Before a profile changes anything, the app saves your original value on your PC. Choose{' '}
+                <strong>Undo changes</strong> to restore one setting or all of them, even after a restart.
+              </p>
+              <p>
+                If you record gameplay, you can stop the rolling clips that run in the background and leave manual Game Bar
+                capture on. They are separate choices.
+              </p>
+            </div>
+            <Image class="shot" src={review} alt="Gaming profile review. Stop rolling game clips and Disable Taskbar Animations are checked, Disable Game Bar capture is unchecked, and the button reads Apply selected, 2." widths={[480, 800, 1248]} sizes="(max-width: 820px) 94vw, 560px" />
+          </div>
+        </section>
+
+        <section class="wrap section split flip">
+          <div>
+            <h2>Compare before and after</h2>
+            <p>
+              Record a baseline, make one change, then record again with the same apps open. You’ll see average CPU, memory,
+              process count and latency side by side.
+            </p>
+            <p>
+              Sometimes the honest answer is “no real change”. Results vary with your hardware and what you’re running, and
+              these readings don’t measure frame rate.
+            </p>
+          </div>
+          <figure>
+            <Image class="shot" src={compare} alt="Compare performance table with Baseline, After and Change columns for CPU usage, memory, processes and latency." widths={[480, 800, 1248]} sizes="(max-width: 820px) 94vw, 560px" />
+            <figcaption>Sample numbers to show the layout. Not a benchmark.</figcaption>
+          </figure>
+        </section>
+
+        <section class="wrap section split">
+          <div>
+            <h2>Find a setting without the hunt</h2>
+            <p>
+              Press <kbd>Ctrl</kbd> <kbd>K</kbd> and type what you’re after. Search “edge” to stop Microsoft Edge preloading
+              at sign-in, or put its inactive tabs to sleep.
+            </p>
+            <p>
+              The catalog has more than 150 settings. You can filter general tweaks by category or by what’s already
+              applied. Settings with a trade-off say so, and those that need a restart are marked.
+            </p>
+          </div>
+          <Image class="shot" src={search} alt="Find a setting, with edge typed in. Results include Stop Edge preloading at sign-in, Close Edge background apps and Put inactive Edge tabs to sleep." widths={[480, 800, 1248]} sizes="(max-width: 820px) 94vw, 560px" />
+        </section>
+
+        <section class="wrap section">
+          <div class="intro">
+            <h2>Catch the app that won’t sit still</h2>
+            <p>
+              Sort processes by CPU and a runaway background app goes straight to the top. In this example, a backup tool is
+              using 41.6% of the processor.
+            </p>
+          </div>
+          <div class="tools">
+            <figure>
+              <Image class="shot" src={processes} alt="Process list sorted by most CPU. BackupSync is first at 41.6%. Windows processes such as dwm are marked Protected." widths={[480, 800, 1076]} sizes="(max-width: 820px) 94vw, 460px" />
+              <figcaption>End a task from the list. Protected Windows processes can’t be ended here. Sample data.</figcaption>
+            </figure>
+            <figure>
+              <div class="crop scroll" tabindex="0" role="region" aria-label="Startup apps preview"><Image class="shot" src={startup} alt="Startup apps table with publisher, location, impact and an on or off switch for each app." widths={[700, 1100, 2104]} sizes="(max-width: 820px) 720px, 660px" /></div>
+              <figcaption>Then stop it coming back. Startup apps lists what launches with Windows, with a switch for each. Sample data.</figcaption>
+            </figure>
+          </div>
+        </section>
+      </div>
+
+      <section class="how" id="how-it-works">
+        <div class="wrap section">
+          <h2>How it works</h2>
+          <ol class="steps">
+            <li>
+              <h3>Record a baseline</h3>
+              <p>Open the apps you normally use, then choose <strong>Compare performance</strong> and <strong>Record baseline</strong>. It takes about 20 seconds.</p>
+            </li>
+            <li>
+              <h3>Review and apply one change</h3>
+              <p>Open a profile or find a single setting. Read what it does, uncheck what you don’t want, and apply. Some changes need you to sign in again or restart.</p>
+            </li>
+            <li>
+              <h3>Repeat the same workload</h3>
+              <p>With the same apps open, record again and read the Change column. If it didn’t help, undo the profile or switch the setting back.</p>
+            </li>
+          </ol>
+          <p class="note">A comparison lasts until you close the app. If a change needs a restart, note your baseline numbers first.</p>
+        </div>
+      </section>
+
+      <section class="wrap section" id="download">
+        <div class="intro">
+          <h2>Download Windows Tweaks</h2>
+          <p><span data-version>The latest release</span><span class="sep"> · </span><span data-date>on GitHub</span></p>
+          <p class="offline" data-offline hidden>GitHub’s release details didn’t load. The buttons below open the latest release page, where you can pick a file.</p>
+        </div>
+        <div class="downloads">
+          <div class="option main">
+            <h3>Installer</h3>
+            <p>Best for most people. Adds shortcuts and updates from inside the app.</p>
+            <a class="button" data-download="setup" href={LATEST}>Download installer</a>
+            <p class="fine" data-file="setup">Opens the latest release on GitHub</p>
+          </div>
+          <div class="option">
+            <h3>Portable</h3>
+            <p>One file that runs without installing. To update, download the new version.</p>
+            <a class="button ghost" data-download="portable" href={LATEST}>Download portable</a>
+            <p class="fine" data-file="portable">Opens the latest release on GitHub</p>
+          </div>
+        </div>
+        <noscript><p class="note">JavaScript is off, so both buttons open the latest release page on GitHub.</p></noscript>
+
+        <div class="facts">
+          <div>
+            <h3>Requirements</h3>
+            <ul>
+              <li>Windows 10 or Windows 11, 64-bit (x64)</li>
+              <li>An administrator account to change system settings</li>
+              <li>Nothing else to install</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Updates</h3>
+            <p>
+              The installed version checks GitHub when it opens, downloads new releases and asks you to restart. Choose
+              “Later” and it installs when you close the app. Updating doesn’t apply a profile.
+            </p>
+            <p>On a version older than 3.1.5? Install the latest release once to get updates working again.</p>
+          </div>
+          <div>
+            <h3>What’s new</h3>
+            <ul data-highlights><li>See the latest changes on GitHub.</li></ul>
+            <p><a data-notes href={LATEST}>Read the release notes</a></p>
+          </div>
+        </div>
+        <details class="hashes" data-hashes hidden>
+          <summary>Verify your download (SHA-256)</summary>
+          <p>In PowerShell, run <code>Get-FileHash</code> followed by the file’s path, and compare the result.</p>
+          <dl>
+            <dt>Installer</dt><dd><code data-hash="setup"></code></dd>
+            <dt>Portable</dt><dd><code data-hash="portable"></code></dd>
+          </dl>
+        </details>
+      </section>
+
+      <section class="wrap section faq" id="faq">
+        <h2>Questions</h2>
+        <div>
+          <details>
+            <summary>Which versions of Windows does it work on?</summary>
+            <p>Windows 10 and Windows 11 on 64-bit (x64) PCs. Some settings only work on certain Windows editions, versions or hardware.</p>
+          </details>
+          <details>
+            <summary>Why does it ask for administrator access?</summary>
+            <p>Many settings live in protected parts of Windows, such as the system registry, services and power plans. Windows asks for your approval when the app starts. Without administrator access, some changes won’t apply, and the app tells you which.</p>
+          </details>
+          <details>
+            <summary>What does Undo changes cover?</summary>
+            <p>It covers the settings in the Everyday, Gaming and Privacy profiles: 23 in version 3.2.0. Your original values stay saved between launches. If something else has changed a setting since, the app keeps the newer value and logs a warning.</p>
+            <p>Undo doesn’t cover settings you change by hand or power plans. Turning a catalog setting off uses the app’s defined default, which may differ from what you had. Create a restore point before changing advanced settings.</p>
+          </details>
+          <details>
+            <summary>What does the performance comparison measure?</summary>
+            <p>Each run averages ten live readings of CPU use, memory in use, process count and latency to Cloudflare (1.1.1.1). CPU differences are shown in percentage points, so 30% to 24% is −6.</p>
+            <p>It doesn’t measure frame rate or prove that a change caused a difference. Use the same apps and workload for both runs, and repeat them if the results are close.</p>
+          </details>
+          <details>
+            <summary>Why might Windows warn me about the installer?</summary>
+            <p>The installer and portable app aren’t code-signed, so Windows may show an “unknown publisher” warning. Download only from the project’s GitHub releases. You can also compare the file’s SHA-256 with the one in the download section. If it doesn’t match, or you’re not comfortable continuing, don’t run it.</p>
+          </details>
+          <details>
+            <summary>Will it make my PC faster?</summary>
+            <p>It depends on your hardware, your apps and what’s slowing things down. Closing a busy background app can free up CPU time. Many settings change how Windows feels without changing speed. It can’t make up for failing hardware or too little memory.</p>
+          </details>
+          <details>
+            <summary>How does it work under the hood?</summary>
+            <p>The interface runs on Electron, with a PowerShell backend that listens only on your own PC. After changing a setting, the app reads it back from Windows before reporting success. The <a href={`${REPO}#readme`}>README</a> covers the architecture, the settings catalog and how to build it yourself.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      <a class="brand" href="#top"><i class="bolt" aria-hidden="true"></i>Windows Tweaks</a>
+      <p>Not affiliated with Microsoft. Windows is a trademark of Microsoft.</p>
+      <nav aria-label="Footer">
+        <a href={REPO}>GitHub</a>
+        <a href={`${REPO}/releases`}>All releases</a>
+        <a href={`${REPO}/issues`}>Report a problem</a>
+      </nav>
+    </footer>
+
+    <script>
+      import '../scripts/downloads.js';
+    </script>
+  </body>
+</html>
