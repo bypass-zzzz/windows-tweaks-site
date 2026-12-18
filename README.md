@@ -43,6 +43,10 @@ Every push to `main` deploys again. The workflow reads the site address from the
 
 It looks for an `.exe` with `setup` in its name and one with `portable`. If you rename release files, update the patterns in `src/scripts/release.js`.
 
+## Motion and demos
+
+`src/scripts/motion.js` draws the aurora and the simulated graphs. `src/settings.json` holds the setting names for the search demo, taken from the v3.2.0 catalog. Scroll effects are plain CSS at the end of `src/styles.css`. Visitors who ask for reduced motion get a still page.
+
 ## Images
 
 The images in `src/assets` show the app's v3.2.0 interface with sample data. To use your own, replace a file and keep its name:
@@ -50,8 +54,7 @@ The images in `src/assets` show the app's v3.2.0 interface with sample data. To 
 | File | Shows |
 |---|---|
 | `dashboard.png` | Overview tab, used in the hero. Use 2720 × 1720 or the same shape. |
-| `metrics.png` | The four live tiles |
-| `review.png`, `compare.png`, `search.png` | The three dialogs |
+| `review.png` | Gaming profile review |
 | `processes.png`, `startup.png` | Process and startup lists |
 
 Then update the "sample data" captions and the `alt` text in `src/pages/index.astro`. The link preview image is `public/social.png` (1200 × 630) and the logo is `public/favicon.svg`, plus `.bolt` in `src/styles.css`.
